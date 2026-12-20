@@ -1,0 +1,308 @@
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+	font-family: 'Allo';
+	src: url('./assets/AlloVariable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@theme inline {
+	--font-sans: 'Allo', ui-sans-serif, system-ui, sans-serif;
+
+	--color-paper: var(--paper);
+	--color-paper-ink: var(--paper-ink);
+	--color-paper-muted: var(--paper-muted);
+	--color-paper-line: var(--paper-line);
+	--color-surface: var(--surface);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-well: var(--well);
+	--color-highlight: var(--highlight);
+
+	--text-note: 0.75rem;
+	--text-note--line-height: 1.45;
+
+	--text-micro: 0.6875rem;
+	--text-micro--line-height: 1.4;
+
+	--container-player: 40rem;
+	--container-lede: 48ch;
+
+	--shadow-card: 0 1px 2px rgb(16 16 18 / 0.04), 0 18px 38px -24px rgb(16 16 18 / 0.32);
+}
+
+:root,
+html.dark {
+	color-scheme: dark;
+	--paper: #0c0d0f;
+	--paper-ink: #f2f1ec;
+	--paper-muted: #8f929c;
+	--paper-line: rgb(255 255 255 / 0.1);
+	--guide-line: rgb(255 255 255 / 0.08);
+	--intro-sketch: #4f525b;
+
+	--surface: #17191d;
+	--foreground: #f3f2ed;
+	--muted: #9a9da7;
+	--line: #2a2d34;
+	--well: #202329;
+	--highlight: #ffe45c;
+}
+
+html.light {
+	color-scheme: light;
+	--paper: #fcfcfa;
+	--paper-ink: #161618;
+	--paper-muted: #72727a;
+	--paper-line: rgb(22 22 24 / 0.1);
+	--guide-line: rgb(22 22 24 / 0.08);
+	--intro-sketch: #a3a3a8;
+
+	--surface: #ffffff;
+	--foreground: #151517;
+	--muted: #6c6c73;
+	--line: #e4e4e3;
+	--well: #f0f0ef;
+	--highlight: #ffe45c;
+}
+
+html,
+body,
+#root {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--paper);
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	color: var(--paper-ink);
+	font-family: 'Allo', ui-sans-serif, system-ui, sans-serif;
+	font-size: 15px;
+	font-weight: 450;
+	line-height: 1.5;
+	letter-spacing: -0.006em;
+	font-variation-settings: 'opsz' 15, 'ROND' 42;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+	cursor: default;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+*,
+*::before,
+*::after {
+	-webkit-user-select: none;
+	user-select: none;
+	caret-color: transparent !important;
+	-webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+	-webkit-user-select: none;
+	user-select: none;
+	caret-color: transparent !important;
+	cursor: default;
+}
+
+button,
+input,
+textarea {
+	cursor: default;
+}
+
+::selection {
+	background: transparent;
+	color: inherit;
+}
+
+:focus,
+:focus-visible {
+	outline: none;
+}
+
+.ink-color-picker [data-slot='color-picker-area'] {
+	position: relative;
+	height: 9rem;
+	width: 100%;
+	overflow: visible;
+	border-radius: 8px 8px 0 0;
+	background: var(--color-area-background);
+	touch-action: none;
+}
+
+.ink-color-picker [data-slot='color-picker-area-thumb'] {
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: #ffffff;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.28),
+		0 2px 5px rgb(0 0 0 / 0.22);
+	translate: -50% -50%;
+}
+
+.ink-color-picker [data-slot='color-picker-slider'] {
+	position: relative;
+	height: 14px;
+	width: 100%;
+	margin-top: 10px;
+	border-radius: 8px;
+	background: var(--color-slider-spectrum);
+	touch-action: none;
+}
+
+.ink-color-picker [data-slot='color-picker-slider-thumb'] {
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: #ffffff;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.14),
+		0 1px 4px rgb(0 0 0 / 0.22);
+	translate: -50% -50%;
+}
+
+.ink-color-picker [data-slot='color-picker-swatch-item'] {
+	background: var(--color-picker-color);
+}
+
+.ink-score-mark {
+	position: absolute;
+	height: 2px;
+	min-width: 3px;
+	translate: 0 -50%;
+	border-radius: 999px;
+	opacity: 0.62;
+}
+
+.ink-score-thumb {
+	display: block;
+	width: 2px;
+	height: 26px;
+	border-radius: 8px;
+	background: var(--foreground);
+	opacity: 0.85;
+	translate: -50% -50%;
+}
+
+.info-dialog {
+	width: min(35rem, calc(100vw - 2rem));
+	max-height: calc(100dvh - 2rem);
+	overflow-y: auto;
+}
+
+.info-step {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	column-gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+	.info-step {
+		grid-template-columns: 2rem 7.5rem minmax(0, 1fr);
+	}
+}
+
+.intro-tagline {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.2em;
+}
+
+.intro-hand {
+	display: inline-flex;
+	width: calc(1.32em * 4.81245);
+	height: 1.32em;
+}
+
+.intro-hand svg > g {
+	opacity: 1 !important;
+}
+
+.writing-guides {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	pointer-events: none;
+}
+
+.writing-guides-horizontal {
+	background-image: linear-gradient(to bottom, var(--guide-line) 0 1px, transparent 1px);
+	background-repeat: repeat-y;
+	background-position: 0 50%;
+	background-size: 100% 3rem;
+}
+
+.writing-guides-vertical {
+	background-image: linear-gradient(to right, var(--guide-line) 0 1px, transparent 1px);
+	background-repeat: repeat-x;
+	background-position: 50% 0;
+	background-size: 3rem 100%;
+}
+
+.intro-sketch {
+	position: absolute;
+	bottom: 0;
+	background-color: var(--intro-sketch);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.intro-sketch-left {
+	--sketch-height: clamp(22rem, 66dvh, 39rem);
+	left: 0;
+	width: calc(var(--sketch-height) * 334 / 592);
+	height: var(--sketch-height);
+	-webkit-mask-image: url('./assets/intro-sketch-left.svg');
+	mask-image: url('./assets/intro-sketch-left.svg');
+}
+
+.intro-sketch-right {
+	--sketch-height: clamp(25rem, 74dvh, 44rem);
+	right: 0;
+	width: calc(var(--sketch-height) * 437 / 719);
+	height: var(--sketch-height);
+	-webkit-mask-image: url('./assets/intro-sketch-right.svg');
+	mask-image: url('./assets/intro-sketch-right.svg');
+}
+
+@media (max-width: 640px), (max-height: 520px) {
+	.intro-sketch-left {
+		--sketch-height: clamp(15rem, 36dvh, 20rem);
+	}
+
+	.intro-sketch-right {
+		--sketch-height: clamp(17rem, 42dvh, 24rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto;
+	}
+}
