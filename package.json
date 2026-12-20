@@ -1,0 +1,39 @@
+{
+  "name": "inkpath",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "deploy": "pnpm build && wrangler pages deploy dist --project-name=\"${PAGES_PROJECT:-inkpathapp}\" --branch=main",
+    "deploy:workers": "pnpm build && wrangler deploy --domains \"${DEPLOY_DOMAIN:-inkpath.tahzeer.dev}\""
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "clsx": "^2.1.1",
+    "copy-to-clipboard": "^4.0.2",
+    "motion": "^15.0.3",
+    "perfect-freehand": "^1.2.3",
+    "polyclip-ts": "^0.16.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "wrangler": "^4.176.0"
+  }
+}
