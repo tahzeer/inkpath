@@ -5,15 +5,15 @@
 		<link rel="icon" type="image/svg+xml" href="/enso-favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content="Inkpath captures hand-drawn motion as scalable SVG paths, ink and timing, then hands your coding agent a self-contained brief." />
-		<meta name="theme-color" content="#0c0d0f" />
+		<meta name="theme-color" content="#fcfcfa" />
 		<title>inkpath · capture hand-drawn motion</title>
 		<script>
 			try {
 				document.documentElement.classList.add(
-					localStorage.getItem('inkpath:theme') === 'light' ? 'light' : 'dark',
+					localStorage.getItem('inkpath:theme') === 'dark' ? 'dark' : 'light',
 				);
 			} catch {
-				document.documentElement.classList.add('dark');
+				document.documentElement.classList.add('light');
 			}
 		</script>
 	</head>

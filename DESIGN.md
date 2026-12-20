@@ -1,10 +1,10 @@
 # Design
 
-A dark-first creative instrument. Full-bleed ink canvas, one floating tool dock, one ink-score player, and a quiet identity line. No marketing sections or cards.
+A light-first creative instrument. Full-bleed ink canvas, one floating tool dock, one ink-score player, and a quiet identity line. No marketing sections or cards.
 
 ## Direction
 
-Reference points from design galleries: tool-as-canvas editors with floating controls and dark chrome, editorial type-led framing, and compact score/timeline players. The interpretation here stays in an ink-and-paper vocabulary: Allo's soft geometry, an ink-score scrubber instead of a generic bar, light/dark ink palettes, 8px machined corners, and Phosphor iconography.
+Reference points from design galleries: tool-as-canvas editors with floating controls and quiet chrome, editorial type-led framing, and compact score/timeline players. The interpretation here stays in an ink-and-paper vocabulary: Allo's soft geometry, an ink-score scrubber instead of a generic bar, light/dark ink palettes, 8px machined corners, and Phosphor iconography.
 
 ## Type
 
@@ -16,8 +16,8 @@ Reference points from design galleries: tool-as-canvas editors with floating con
 
 ## Colour
 
-- Dark (default): canvas `#0c0d0f`, canvas ink `#f2f1ec`, canvas muted `#8f929c`, canvas line `rgba(255,255,255,.1)`; panel surface `#17191d`, foreground `#f3f2ed`, muted `#9a9da7`, line `#2a2d34`, well `#202329`.
-- Light: canvas `#fcfcfa`, canvas ink `#161618`, canvas muted `#72727a`, canvas line `rgba(22,22,24,.1)`; surface `#ffffff`, foreground `#151517`, muted `#6c6c73`, line `#e4e4e3`, well `#f0f0ef`.
+- Dark: canvas `#0c0d0f`, canvas ink `#f2f1ec`, canvas muted `#8f929c`, canvas line `rgba(255,255,255,.1)`; panel surface `#17191d`, foreground `#f3f2ed`, muted `#9a9da7`, line `#2a2d34`, well `#202329`.
+- Light (default): canvas `#fcfcfa`, canvas ink `#161618`, canvas muted `#72727a`, canvas line `rgba(22,22,24,.1)`; surface `#ffffff`, foreground `#151517`, muted `#6c6c73`, line `#e4e4e3`, well `#f0f0ef`.
 - Yellow `#ffe45c` is the only accent, used by the highlighter and selection token. Gradients exist only inside the color picker inputs.
 - Palettes: light ink black `#17171a`, cobalt `#2847d8`, vermilion `#c43b2c`, pine `#1c7a55`, graphite `#55555c`, highlighter yellow `#ffe45c`; dark ink white `#f2f1ec`, cobalt `#8aa2ff`, vermilion `#ff7a66`, pine `#5fd3a0`, graphite `#b8b8b2`, highlighter yellow unchanged. Toggling the theme remaps palette colors on strokes, active color, picker swatches and copied output; custom hex colors stay put.
 

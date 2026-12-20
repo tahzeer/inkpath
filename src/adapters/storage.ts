@@ -8,8 +8,8 @@ export const STORAGE_KEYS = {
 } as const
 
 export function readInitialTheme(): Theme {
-	if (typeof document === 'undefined') return 'dark'
-	return document.documentElement.classList.contains('light') ? 'light' : 'dark'
+	if (typeof document === 'undefined') return 'light'
+	return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
 export function applyAndPersistTheme(theme: Theme): void {
